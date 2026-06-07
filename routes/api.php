@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ArtistController;
+use App\Http\Controllers\ImportController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\GenreController;
@@ -26,8 +27,14 @@ Route::get('/playlists/{playlist}', [PlaylistController::class, 'show']);
 
 Route::get('/artists', [ArtistController::class, 'index']);
 Route::get('/artists/{artist}', [ArtistController::class, 'show']);
+Route::post('/artists', [ArtistController::class, 'store']);
 
 Route::get('/genres', [GenreController::class, 'index']);
+
+// External API import
+Route::get('/import/itunes', [ImportController::class, 'searchItunes']);
+Route::get('/import/jamendo', [ImportController::class, 'searchJamendo']);
+Route::post('/import', [ImportController::class, 'import']);
 
 // Authenticated routes
 Route::middleware('auth:sanctum')->group(function () {

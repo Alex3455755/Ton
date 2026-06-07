@@ -15,6 +15,9 @@ class Song extends Model
         'album_id',
         'genre_id',
         'file_path',
+        'external_url',
+        'source',
+        'external_id',
         'cover_path',
         'duration',
         'plays_count',
@@ -31,11 +34,14 @@ class Song extends Model
 
     public function getCoverUrlAttribute(): ?string
     {
-        return $this->cover_path ? asset('storage/' . $this->cover_path) : null;
+        if (!$this->cover_path) return null;
+        if (str_starts_with($this->cover_path, 'http')) return $this->cover_path;
+        return asset('storage/' . $this->cover_path);
     }
 
     public function getSongUrlAttribute(): ?string
     {
+        if ($this->external_url) return $this->external_url;
         return $this->file_path ? asset('storage/' . $this->file_path) : null;
     }
 

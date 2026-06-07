@@ -31,4 +31,8 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'jamendo' => [
+        'client_id' => env('JAMENDO_CLIENT_ID'),
+    ],
+
 ];
