@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #535353 transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 6px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: #535353;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-600 text-white font-semibold px-6 py-2 rounded-full transition-all duration-200 hover:scale-105;
+  }
+  .btn-secondary {
+    @apply bg-transparent border border-white/30 hover:border-white text-white font-semibold px-6 py-2 rounded-full transition-all duration-200;
+  }
+  .card {
+    @apply bg-surface-200 rounded-xl p-4 hover:bg-surface-300 transition-colors duration-200 cursor-pointer;
+  }
+  .song-row {
+    @apply flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-surface-200 transition-colors cursor-pointer;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+  }
+  .glass {
+    @apply bg-surface/80 backdrop-blur-xl border border-white/5;
+  }
+}
