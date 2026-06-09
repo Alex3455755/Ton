@@ -1,31 +1,30 @@
 @echo off
 echo === TON Music Setup ===
 echo.
-echo Используется PHP из OSPanel...
-echo ВАЖНО: Запусти OSPanel перед этим скриптом!
+
+:: Map drive to avoid Cyrillic path issues
+subst T: "%~dp0..\..\..\.." 2>nul
+set PHP=T:\modules\php\PHP_8.1\php.exe
+set PROJECT=T:\domains\localhost\f1
+
+echo [1/4] Generating app key...
+%PHP% -d extension_dir="T:\modules\php\PHP_8.1\ext" artisan key:generate
+
 echo.
-
-set PHP=W:\modules\php\PHP_8.1\php.exe
-
-echo [1/4] Генерация ключа приложения...
-%PHP% artisan key:generate
-
-echo.
-echo [2/4] Применение миграций...
+echo [2/4] Running migrations...
 %PHP% artisan migrate --seed --force
 
 echo.
-echo [3/4] Создание символической ссылки для хранилища...
+echo [3/4] Creating storage link...
 %PHP% artisan storage:link
 
 echo.
-echo [4/4] Готово! Запускаем сервер...
-echo Приложение доступно по адресу: http://localhost:8000
+echo [4/4] Starting server...
+echo App available at: http://localhost:8000
 echo.
-echo Тестовый аккаунт:
-echo   Email:  admin@ton.music
-echo   Пароль: password
+echo Login: admin@ton.music / password
 echo.
-%PHP% artisan serve
+start "" http://localhost:8000
+%PHP% artisan serve --port=8000
 
 pause
